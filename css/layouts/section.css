@@ -1,0 +1,68 @@
+.layout-section {
+  background: var(--template-white);
+  overflow: hidden;
+}
+
+.content-header {
+  align-items: center;
+  display: flex;
+  height: var(--content-header-height);
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.content-header::before {
+  background: var(--template-blue);
+  content: "";
+  flex: 0 0 auto;
+  height: var(--content-header-height);
+  width: 30px;
+}
+
+.content-header::after {
+  background: var(--template-blue);
+  content: "";
+  height: var(--content-header-height);
+  left: 42px;
+  position: absolute;
+  width: 15px;
+}
+
+.content-header p {
+  font-size: 1.3em;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0 0 0 44px;
+}
+
+.content-rule {
+  background: var(--template-blue);
+  height: 1px;
+  left: 0;
+  opacity: 0.68;
+  position: absolute;
+  top: var(--content-header-height);
+  width: 100%;
+}
+
+.section-copy {
+  left: 104px;
+  position: absolute;
+  top: 258px;
+  width: 930px;
+}
+
+.section-copy h2 {
+  color: var(--template-blue);
+  font-size: 2.35em;
+  line-height: 1.05;
+}
+
+.section-copy p {
+  color: var(--template-muted);
+  font-size: 0.68em;
+  margin: 22px 0 0;
+  max-width: 760px;
+}

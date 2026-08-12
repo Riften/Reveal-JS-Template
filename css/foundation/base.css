@@ -1,0 +1,51 @@
+html,
+body {
+  background: var(--template-white);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.reveal {
+  color: var(--template-ink);
+  font-family: Aptos, "Segoe UI", Arial, sans-serif;
+  font-size: 32px;
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides > section {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 0;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: inherit;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: none;
+}
+
+.reveal p {
+  line-height: 1.4;
+}
+
+.reveal button {
+  letter-spacing: 0;
+}
+
+[hidden] {
+  display: none !important;
+}

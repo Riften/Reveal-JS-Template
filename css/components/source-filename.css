@@ -1,0 +1,28 @@
+.source-filename {
+  color: var(--template-muted);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  max-width: 44%;
+  opacity: 0.72;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 20px;
+  text-overflow: ellipsis;
+  top: 18px;
+  white-space: nowrap;
+  z-index: 60;
+}
+
+.layout-agenda .source-filename {
+  color: var(--template-white);
+  opacity: 0.76;
+}
+
+@media print {
+  .source-filename {
+    display: none !important;
+  }
+}

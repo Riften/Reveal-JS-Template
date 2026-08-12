@@ -1,0 +1,41 @@
+<section class="layout-section layout-math-example">
+  <header class="content-header">
+    <p>Uncertainty as Evidence</p>
+  </header>
+  <div class="content-rule" aria-hidden="true"></div>
+
+  <div class="content-body math-example-body">
+    <div class="math-copy">
+      <p class="lead-statement">Separate what the model explains from what remains uncertain.</p>
+      <div class="display-equation" aria-label="Predictive distribution equation">
+        \[
+          p(y \mid x, \mathcal{D}) = \int p(y \mid x, \theta)\,p(\theta \mid \mathcal{D})\,d\theta
+        \]
+      </div>
+      <p>
+        The posterior $p(\theta \mid \mathcal{D})$ carries parameter uncertainty into every
+        prediction.
+      </p>
+    </div>
+
+    <div class="math-summary" aria-label="Example uncertainty decomposition">
+      <div>
+        <span>Observed</span>
+        <strong>0.64</strong>
+      </div>
+      <div class="fragment fade-up">
+        <span>Epistemic</span>
+        <strong>0.23</strong>
+      </div>
+      <div class="fragment fade-up">
+        <span>Aleatoric</span>
+        <strong>0.13</strong>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    The equation is rendered from local KaTeX assets and remains available without
+    network access. Reveal the two uncertainty terms after establishing the observed mass.
+  </aside>
+</section>

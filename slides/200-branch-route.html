@@ -1,0 +1,37 @@
+<section class="layout-section layout-branch" data-branch-route="analysis">
+  <header class="content-header">
+    <p>Analysis Workflow</p>
+  </header>
+  <div class="content-rule" aria-hidden="true"></div>
+
+  <div class="content-body branch-body">
+    <p class="lead-statement">Keep the main argument short; open detail only when the room needs it.</p>
+    <div class="branch-flow" aria-label="Analysis workflow with optional detail">
+      <div class="branch-stage">
+        <span>01</span>
+        <strong>Observe</strong>
+        <p>Collect the signal.</p>
+      </div>
+      <button type="button" class="branch-stage branch-stage-button" data-branch-detail-link="assumptions">
+        <span>02</span>
+        <strong>Model</strong>
+        <p>Inspect assumptions.</p>
+      </button>
+      <button type="button" class="branch-stage branch-stage-button" data-branch-detail-link="failures">
+        <span>03</span>
+        <strong>Stress-test</strong>
+        <p>Inspect failures.</p>
+      </button>
+      <div class="branch-stage">
+        <span>04</span>
+        <strong>Decide</strong>
+        <p>Choose the next test.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="notes">
+    Normal forward navigation follows the short route directly to the decision page.
+    The two middle stages are buttons that open optional detail slides.
+  </aside>
+</section>

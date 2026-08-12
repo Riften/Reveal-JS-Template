@@ -1,0 +1,114 @@
+.layout-agenda {
+  background: var(--template-blue-pale);
+  overflow: hidden;
+}
+
+.agenda-band {
+  background: var(--template-blue);
+  color: var(--template-white);
+  height: 132px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.agenda-band::before {
+  background: var(--template-white);
+  content: "";
+  height: 132px;
+  left: 50px;
+  position: absolute;
+  top: 0;
+  width: 28px;
+}
+
+.agenda-band h2 {
+  font-size: 1.65em;
+  left: 96px;
+  line-height: 132px;
+  position: absolute;
+}
+
+.agenda-list {
+  list-style: none;
+  margin: 0 !important;
+  padding: 0;
+  position: absolute;
+  right: 120px;
+  top: 194px;
+  width: 860px;
+}
+
+.agenda-list li {
+  align-items: center;
+  border-bottom: 1px solid rgb(68 114 196 / 28%);
+  display: grid;
+  gap: 38px;
+  grid-template-columns: 68px 1fr;
+  isolation: isolate;
+  min-height: 118px;
+  padding: 18px 0;
+  position: relative;
+  transform-origin: center;
+  transition: border-color 420ms ease, box-shadow 420ms ease, transform 420ms ease;
+}
+
+.agenda-list li::before {
+  background: var(--template-white);
+  border: 2px solid rgb(68 114 196 / 0%);
+  box-shadow: 0 4px 10px rgb(33 53 86 / 0%);
+  content: "";
+  inset: 8px -24px;
+  opacity: 0;
+  position: absolute;
+  transform: scale(0.96);
+  transition: border-color 420ms ease, box-shadow 420ms ease, opacity 260ms ease, transform 420ms ease;
+  z-index: -1;
+}
+
+.agenda-index {
+  color: var(--template-blue);
+  font-size: 0.68em;
+  font-weight: 700;
+}
+
+.agenda-list strong {
+  color: var(--template-ink);
+  display: block;
+  font-size: 1.08em;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.agenda-list small {
+  color: var(--template-muted);
+  display: block;
+  font-size: 0.64em;
+  line-height: 1.25;
+  margin-top: 9px;
+}
+
+.layout-agenda-section .agenda-list:has(.is-current.visible) li:not(.is-current) {
+  color: #969ba2;
+}
+
+.layout-agenda-section .agenda-list .is-current.visible {
+  border-bottom-color: transparent;
+  box-shadow: 0 10px 22px rgb(33 53 86 / 18%);
+  transform: scale(1.035);
+}
+
+.layout-agenda-section .agenda-list .is-current.visible::before {
+  border-color: rgb(68 114 196 / 72%);
+  box-shadow: 0 10px 22px rgb(33 53 86 / 18%);
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agenda-list li,
+  .agenda-list li::before {
+    transition-duration: 1ms;
+  }
+}

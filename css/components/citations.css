@@ -1,0 +1,65 @@
+.citation-ref {
+  cursor: help;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.citation-marker {
+  border-bottom: 1px dotted currentcolor;
+  color: var(--template-blue-dark);
+  font-weight: 700;
+}
+
+.citation-ref:focus-visible {
+  outline: 2px solid var(--template-blue);
+  outline-offset: 2px;
+}
+
+.citation-tooltip {
+  background: #172333;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgb(16 24 34 / 28%);
+  box-sizing: border-box;
+  color: #f7f9fc;
+  font-family: Aptos, "Segoe UI", Arial, sans-serif;
+  max-width: calc(100vw - 28px);
+  padding: 13px 15px;
+  pointer-events: none;
+  position: fixed;
+  width: 430px;
+  z-index: 1000;
+}
+
+.citation-tooltip-entry + .citation-tooltip-entry {
+  border-top: 1px solid rgb(255 255 255 / 13%);
+  margin-top: 11px;
+  padding-top: 11px;
+}
+
+.citation-tooltip p {
+  margin: 0;
+}
+
+.citation-tooltip-heading {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.28;
+}
+
+.citation-tooltip-details {
+  color: #cbd5e1;
+  font-size: 12px;
+  line-height: 1.3;
+  margin-top: 7px !important;
+}
+
+.citation-tooltip-identifier {
+  color: #91b6ed;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+  line-height: 1.25;
+  margin-top: 6px !important;
+  overflow-wrap: anywhere;
+}

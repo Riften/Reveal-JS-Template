@@ -1,0 +1,25 @@
+:root {
+  --r-background-color: #ffffff;
+  --r-main-color: #111111;
+  --r-main-font: Aptos, "Segoe UI", Arial, sans-serif;
+  --r-heading-color: #111111;
+  --r-heading-font: Aptos, "Segoe UI", Arial, sans-serif;
+  --r-heading-text-transform: none;
+  --r-heading-letter-spacing: 0;
+  --r-link-color: #4472c4;
+  --r-link-color-hover: #2f5597;
+  --template-blue: #4472c4;
+  --template-blue-dark: #2f5597;
+  --template-blue-pale: #dbe5f4;
+  --template-cyan: #48a6b2;
+  --template-green: #2d9d78;
+  --template-gold: #d89b35;
+  --template-red: #c9514b;
+  --template-gray: #d9d9d9;
+  --template-line: #d6dce5;
+  --template-soft: #f4f6f9;
+  --template-ink: #111111;
+  --template-muted: #666d76;
+  --template-white: #ffffff;
+  --content-header-height: 76px;
+}

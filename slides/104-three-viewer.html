@@ -1,0 +1,37 @@
+<section class="layout-section layout-viewer" data-three-viewer-slide>
+  <header class="content-header">
+    <p>Interactive 3D Viewer</p>
+  </header>
+  <div class="content-rule" aria-hidden="true"></div>
+
+  <div class="viewer-stage" data-three-viewport data-prevent-swipe>
+    <canvas
+      data-three-canvas
+      tabindex="0"
+      aria-label="Interactive scene with shapes and a point cloud. Drag to orbit, scroll to zoom, and use W A S D Q E to move."
+    ></canvas>
+
+    <div class="viewer-overlay">
+      <h2>Geometry in context</h2>
+      <p>Orbit, zoom, and move freely through the procedural scene.</p>
+    </div>
+
+    <div class="viewer-controls" aria-label="3D viewer controls">
+      <span class="viewer-keymap" aria-label="Keyboard movement: W A S D, down Q, up E">
+        <kbd>WASD</kbd><span>move</span><kbd>Q/E</kbd><span>down/up</span>
+      </span>
+      <button type="button" data-viewer-reset>Reset view</button>
+      <button type="button" class="is-active" aria-pressed="true" data-viewer-cloud>
+        Point cloud
+      </button>
+    </div>
+
+    <p class="viewer-loading" data-viewer-loading>Loading 3D scene...</p>
+    <p class="viewer-error" data-viewer-error hidden>Unable to load the 3D scene.</p>
+  </div>
+
+  <aside class="notes">
+    This scene has no external assets. Replace the procedural objects in
+    js/three-viewer.js or load GLTF, PLY, and texture assets from resource/.
+  </aside>
+</section>

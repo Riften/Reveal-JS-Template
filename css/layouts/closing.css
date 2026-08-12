@@ -1,0 +1,47 @@
+.layout-closing {
+  background: var(--template-blue-pale);
+  overflow: hidden;
+}
+
+.closing-band {
+  background: var(--template-blue);
+  color: var(--template-white);
+  height: 280px;
+  left: 0;
+  position: absolute;
+  right: 118px;
+  top: 170px;
+}
+
+.closing-band::after {
+  background: var(--template-blue);
+  content: "";
+  height: 280px;
+  position: absolute;
+  right: -118px;
+  top: 0;
+  width: 58px;
+}
+
+.closing-copy {
+  left: 72px;
+  position: absolute;
+  top: 56px;
+}
+
+.closing-copy h2 {
+  font-size: 2.25em;
+}
+
+.closing-copy p {
+  font-size: 0.66em;
+  margin: 18px 0 0;
+}
+
+.closing-meta {
+  bottom: 54px;
+  color: var(--template-muted);
+  font-size: 0.5em;
+  position: absolute;
+  right: 72px;
+}

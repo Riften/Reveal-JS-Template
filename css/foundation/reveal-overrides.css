@@ -1,0 +1,33 @@
+.reveal .progress {
+  color: var(--template-blue);
+  height: 3px;
+}
+
+.reveal .controls {
+  color: var(--template-blue);
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: var(--template-muted);
+  font-size: 13px;
+  right: 20px;
+}
+
+.reveal pre {
+  border-radius: 2px;
+  box-shadow: none;
+  font-size: 0.48em;
+  width: 100%;
+}
+
+.reveal code {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+@media print {
+  .reveal .controls,
+  .reveal .progress {
+    display: none !important;
+  }
+}
