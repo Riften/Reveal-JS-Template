@@ -104,7 +104,7 @@ python scripts/manage_slides.py --mode move --pos 103 --to 201 --dry-run
 
 ### 自定义页面跳转顺序
 
-需要在主讲路径旁保留可选详情时，使用稳定标记而不是页码。`slides/200-branch-route.html` 至 `203-branch-continuation.html` 是完整示例：
+需要在主讲路径旁保留可选详情时，使用稳定标记而不是页码：
 
 ```html
 <section data-branch-route="analysis">
@@ -223,15 +223,15 @@ python scripts/manage_slides.py --mode move --pos 103 --to 201 --dry-run
 
 模板采用 16:9 白色画布、Office 蓝主色、浅蓝辅助背景和少量灰色信息。全局色彩与正文标题栏高度位于 `css/foundation/tokens.css`。HTML 中不要手写页码；页码由 Reveal 统一生成。
 
-| 布局类 | 用途 | 示例 |
-| --- | --- | --- |
-| `layout-title` | 标题页 | `000-title.html` |
-| `layout-agenda` | 目录与分节目录 | `100-agenda.html`, `106-agenda-highlight.html` |
-| `layout-section` | 章节页和正文基础 | `101-section.html` |
-| `content-body` 组合布局 | 图示、数据、公式 | `102-concept.html`, `103-evidence.html`, `105-math.html` |
-| `layout-viewer` | 全幅交互 3D 页面 | `104-three-viewer.html` |
-| `layout-branch*` | 分支导航示例 | `200`–`203` |
-| `layout-closing` | 结束页 | `999-closing.html` |
+| 布局类 | 用途 |
+| --- | --- |
+| `layout-title` | 标题页 |
+| `layout-agenda` | 目录与分节目录 |
+| `layout-section` | 章节页和正文基础 |
+| `content-body` 组合布局 | 图示、数据、公式 |
+| `layout-viewer` | 全幅交互 3D 页面 |
+| `layout-branch*` | 分支导航页面 |
+| `layout-closing` | 结束页 |
 
 `css/custom.css` 是唯一项目样式入口，只维护 `@import`。新增规则按职责放置：
 
@@ -292,20 +292,20 @@ sourceFilename: { enabled: true }
 
 ## reveal.js 功能
 
-`js/main.js` 当前启用并在示例中覆盖以下能力：
+`js/main.js` 当前启用以下能力：
 
-| 功能 | 使用方式 | 示例或实现 |
+| 功能 | 使用方式 | 实现 |
 | --- | --- | --- |
-| 页面导航与 fragment | 方向键、空格、屏幕箭头 | `102-concept.html` |
+| 页面导航与 fragment | 方向键、空格、屏幕箭头 | Reveal 内置 |
 | URL 哈希与历史 | 地址栏 `#/N` | Reveal 配置 |
-| 自定义分支导航 | 稳定 `data-branch-*` 标记 | `200`–`203` |
-| 数学公式 | `\(...\)`、`\[...\]` | `105-math.html` |
-| 演讲者视图 | `M` | 各页 `aside.notes` |
+| 自定义分支导航 | 稳定 `data-branch-*` 标记 | `js/branch-navigation.js` |
+| 数学公式 | `\(...\)`、`\[...\]` | `js/local-math.js` |
+| 演讲者视图 | `M` | `aside.notes` 与 Notes 插件 |
 | 全文搜索 | `Ctrl/Cmd + Shift + F` | Search 插件 |
 | 局部缩放 | `Ctrl + click`，`Esc` 退出 | Zoom 插件 |
 | 全屏 | `F` 或浏览器全屏 | Reveal 内置 |
 | 缩略图跳转 | 左侧按钮或 `Esc` | ThumbnailSidebar |
-| 引用与 tooltip | 悬浮或键盘聚焦 | `103-evidence.html` |
+| 引用与 tooltip | 悬浮或键盘聚焦 | `js/citations.js` 与 `js/definition-tooltips.js` |
 | 进度和页码 | 页面底部 | Reveal 配置 |
 
 当前没有加载语法高亮插件。需要代码高亮时，从 `reveal.js/plugin/highlight` 导入插件和所需主题 CSS，再加入 `plugins`；普通 `<pre><code>` 仍可直接显示代码。
