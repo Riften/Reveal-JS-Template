@@ -256,7 +256,7 @@ python scripts/manage_slides.py --mode move --pos 103 --to 201 --dry-run
 
 ### 通用 3D Viewer
 
-`slides/104-three-viewer.html` 和 `js/three-viewer.js` 提供不依赖外部资产的 Three.js 示例，包含几何体、点云、灯光、阴影、OrbitControls、ResizeObserver、加载/错误状态及按页面可见性渲染。模块在首次进入目标页面时动态加载，使其他页面不承担 Three.js 首屏体积。
+`js/three-viewer.js` 提供不依赖外部资产的通用 Three.js Viewer，包含几何体、点云、灯光、阴影、OrbitControls、ResizeObserver、加载/错误状态及按页面可见性渲染。模块在首次进入目标页面时动态加载，使其他页面不承担 Three.js 首屏体积。
 
 交互方式：
 
