@@ -2,7 +2,7 @@
 
 ## 技术架构
 
-本项目使用 Vite 管理前端模块和静态资源，使用 reveal.js 提供幻灯片导航、fragment、演讲者备注、搜索和 PDF 导出。所有幻灯片页面拆分在 `slides/`，由 `js/main.js` 在初始化 reveal.js 前按三位数字文件名排序并装入页面。
+本项目使用 Vite 管理前端模块和静态资源，使用 reveal.js 提供幻灯片导航、fragment、演讲者备注、搜索和 PDF 导出。项目另有本地 Reveal 插件提供缩略图、源文件名和墨迹绘制。所有幻灯片页面拆分在 `slides/`，由 `js/main.js` 在初始化 reveal.js 前按三位数字文件名排序并装入页面。
 
 ```text
 .
@@ -24,6 +24,7 @@
 │   ├── local-math.js          # 本地 KaTeX 数学公式渲染
 │   ├── citations.js           # BibTeX 引用和悬浮信息
 │   ├── definition-tooltips.js # 通用术语 tooltip
+│   ├── ink.js                 # 按页墨迹绘制与 localStorage 缓存
 │   ├── thumbnail-sidebar.js   # 缩略图侧栏 Reveal 插件
 │   └── source-filename.js     # 当前页源文件名标签
 ├── resource/
@@ -45,7 +46,7 @@ npm install
 npm start
 ```
 
-默认预览地址为 <http://localhost:8000>，只监听 `127.0.0.1`。生产构建和构建结果预览：
+默认预览地址为 <http://localhost:8000>，只监听 `127.0.0.1`。如果端口已被占用，Vite 会自动选择下一个可用端口，应以终端显示的地址为准。生产构建和构建结果预览：
 
 ```bash
 npm run build
@@ -290,6 +291,18 @@ sourceFilename: { enabled: true }
 
 发布前如不需要定位提示，可设为 `false`。
 
+## 墨迹绘制
+
+Reveal.js 6.0.1 核心及其官方插件没有内置墨迹绘制。本项目使用 `js/ink.js` 实现与现有键盘和页面生命周期一致的轻量 Reveal 插件。
+
+按 `P` 开启或关闭墨迹模式；开启后底部工具栏提供画笔、橡皮擦、红蓝黑三色、回退和清屏。墨迹按 `data-source-filename` 隔离到每页，坐标归一化后写入浏览器 `localStorage`，刷新、缩放或切页后仍可恢复，不产生网络请求。清屏也是一项可回退操作，墨迹模式下还可用 `Ctrl/Cmd + Z` 回退。
+
+```js
+ink: { enabled: true, storageKey: "reveal-template:ink:v1" }
+```
+
+可通过同一配置设置 `penWidth` 和 `eraserWidth`。`P` 原本是 Reveal 的上一页快捷键；启用插件后由墨迹功能占用，仍可使用左方向键或 `Page Up` 返回上一页。墨迹画布和工具栏不会进入 PDF 输出。需要禁用时将 `enabled` 设为 `false`。
+
 ## reveal.js 功能
 
 `js/main.js` 当前启用以下能力：
@@ -301,6 +314,7 @@ sourceFilename: { enabled: true }
 | 自定义分支导航 | 稳定 `data-branch-*` 标记 | `js/branch-navigation.js` |
 | 数学公式 | `\(...\)`、`\[...\]` | `js/local-math.js` |
 | 演讲者视图 | `M` | `aside.notes` 与 Notes 插件 |
+| 墨迹绘制 | `P`，工具栏；`Ctrl/Cmd + Z` 回退 | `js/ink.js` |
 | 全文搜索 | `Ctrl/Cmd + Shift + F` | Search 插件 |
 | 局部缩放 | `Ctrl + click`，`Esc` 退出 | Zoom 插件 |
 | 全屏 | `F` 或浏览器全屏 | Reveal 内置 |
@@ -318,4 +332,4 @@ sourceFilename: { enabled: true }
 http://localhost:8000/?print-pdf
 ```
 
-在浏览器打印对话框中选择横向布局、关闭页边距和页眉页脚、启用背景图形，再保存为 PDF。`pdfSeparateFragments: false` 会在同一 PDF 页面展示 fragment 最终状态；打印样式会隐藏交互控件、侧栏入口和源文件名标签。
+在浏览器打印对话框中选择横向布局、关闭页边距和页眉页脚、启用背景图形，再保存为 PDF。`pdfSeparateFragments: false` 会在同一 PDF 页面展示 fragment 最终状态；打印样式会隐藏交互控件、侧栏入口、源文件名标签和墨迹。

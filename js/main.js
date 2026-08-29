@@ -7,6 +7,7 @@ import { setupBranchNavigation } from "./branch-navigation.js";
 import { setupCitations } from "./citations.js";
 import { fillSharedContent } from "./content-fillers.js";
 import { setupDefinitionTooltips } from "./definition-tooltips.js";
+import Ink from "./ink.js";
 import LocalMath from "./local-math.js";
 import SourceFilename from "./source-filename.js";
 import ThumbnailSidebar from "./thumbnail-sidebar.js";
@@ -66,6 +67,7 @@ const deck = new Reveal({
   pdfSeparateFragments: false,
   thumbnailSidebar: { enabled: true },
   sourceFilename: { enabled: true },
+  ink: { enabled: true, storageKey: "reveal-template:ink:v1" },
   localMath: {},
   zoomKey: "ctrl",
   zoomLevel: 2,
@@ -76,6 +78,7 @@ const deck = new Reveal({
     Zoom,
     ThumbnailSidebar(),
     SourceFilename(),
+    Ink(),
   ],
 });
 

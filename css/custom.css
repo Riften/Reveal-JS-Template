@@ -10,5 +10,6 @@
 @import "./components/tooltips.css";
 @import "./components/thumbnail-sidebar.css";
 @import "./components/source-filename.css";
+@import "./components/ink.css";
 @import "./layouts/closing.css";
 @import "./foundation/reveal-overrides.css";

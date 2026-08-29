@@ -1,0 +1,261 @@
+.reveal .slides section > .ink-canvas {
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  touch-action: none;
+  width: 100%;
+  z-index: 80;
+}
+
+.reveal.ink-active .slides section.present > .ink-canvas {
+  cursor: crosshair;
+  pointer-events: auto;
+}
+
+.reveal.ink-active .slides section.present > .ink-canvas[data-ink-tool="eraser"] {
+  cursor: cell;
+}
+
+.ink-toolbar {
+  align-items: center;
+  background: rgb(255 255 255 / 96%);
+  border: 1px solid #c8ced8;
+  border-radius: 6px;
+  bottom: 18px;
+  box-shadow: 0 4px 18px rgb(17 17 17 / 18%);
+  display: flex;
+  gap: 6px;
+  height: 52px;
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  padding: 5px 7px;
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 90;
+}
+
+.ink-tool-group {
+  background: #edf0f4;
+  border-radius: 4px;
+  display: flex;
+  padding: 2px;
+}
+
+.ink-tool-button,
+.ink-command-button,
+.ink-color-button {
+  align-items: center;
+  border: 0;
+  color: #4e5663;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  justify-content: center;
+  margin: 0;
+}
+
+.ink-tool-button {
+  background: transparent;
+  border-radius: 3px;
+  font: 500 13px/1 Aptos, "Segoe UI", Arial, sans-serif;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+}
+
+.ink-tool-button[aria-pressed="true"] {
+  background: var(--template-white);
+  box-shadow: 0 1px 3px rgb(17 17 17 / 14%);
+  color: var(--template-blue-dark);
+}
+
+.ink-control-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  height: 17px;
+  position: relative;
+  width: 17px;
+}
+
+.ink-icon-pen::before {
+  background: currentcolor;
+  border-radius: 2px 2px 0 0;
+  content: "";
+  height: 4px;
+  left: 1px;
+  position: absolute;
+  top: 7px;
+  transform: rotate(-45deg);
+  width: 15px;
+}
+
+.ink-icon-pen::after {
+  border-color: transparent currentcolor transparent transparent;
+  border-style: solid;
+  border-width: 3px 5px 3px 0;
+  content: "";
+  left: -2px;
+  position: absolute;
+  top: 11px;
+  transform: rotate(-45deg);
+}
+
+.ink-icon-eraser::before {
+  border: 2px solid currentcolor;
+  border-radius: 2px;
+  content: "";
+  height: 8px;
+  left: 2px;
+  position: absolute;
+  top: 3px;
+  transform: rotate(-42deg);
+  width: 13px;
+}
+
+.ink-color-group {
+  align-items: center;
+  display: flex;
+  gap: 2px;
+}
+
+.ink-color-button,
+.ink-command-button {
+  background: transparent;
+  border-radius: 4px;
+  height: 38px;
+  padding: 0;
+  width: 38px;
+}
+
+.ink-color-button:hover,
+.ink-command-button:hover:not(:disabled) {
+  background: #edf0f4;
+  color: var(--template-blue-dark);
+}
+
+.ink-tool-button:focus-visible,
+.ink-color-button:focus-visible,
+.ink-command-button:focus-visible {
+  outline: 2px solid var(--template-blue);
+  outline-offset: -2px;
+}
+
+.ink-color-swatch {
+  border: 2px solid var(--template-white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #9aa3b1;
+  height: 15px;
+  width: 15px;
+}
+
+.ink-color-button[aria-pressed="true"] .ink-color-swatch {
+  box-shadow: 0 0 0 2px var(--template-blue-dark);
+}
+
+.ink-command-button:disabled {
+  color: #adb3bc;
+  cursor: default;
+}
+
+.ink-command-icon {
+  display: block;
+  height: 18px;
+  position: relative;
+  width: 18px;
+}
+
+.ink-icon-undo::before {
+  content: "\21b6";
+  font: 400 25px/17px Aptos, "Segoe UI Symbol", sans-serif;
+  left: -2px;
+  position: absolute;
+  top: 0;
+}
+
+.ink-icon-clear::before {
+  border: 2px solid currentcolor;
+  border-radius: 0 0 2px 2px;
+  content: "";
+  height: 11px;
+  left: 4px;
+  position: absolute;
+  top: 5px;
+  width: 9px;
+}
+
+.ink-icon-clear::after {
+  border-bottom: 2px solid currentcolor;
+  border-top: 2px solid currentcolor;
+  content: "";
+  height: 2px;
+  left: 3px;
+  position: absolute;
+  top: 1px;
+  width: 12px;
+}
+
+.ink-icon-close::before,
+.ink-icon-close::after {
+  background: currentcolor;
+  content: "";
+  height: 2px;
+  left: 2px;
+  position: absolute;
+  top: 8px;
+  width: 14px;
+}
+
+.ink-icon-close::before {
+  transform: rotate(45deg);
+}
+
+.ink-icon-close::after {
+  transform: rotate(-45deg);
+}
+
+.ink-toolbar-divider {
+  background: #d9dde4;
+  height: 26px;
+  margin: 0 1px;
+  width: 1px;
+}
+
+.ink-status {
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+@media (max-width: 560px) {
+  .reveal.ink-active .controls,
+  .reveal.ink-active .slide-number,
+  .reveal.ink-active .thumbnail-sidebar-trigger {
+    visibility: hidden;
+  }
+
+  .ink-toolbar {
+    bottom: 10px;
+    gap: 3px;
+    overflow-x: auto;
+  }
+
+  .ink-control-label {
+    display: none;
+  }
+
+  .ink-tool-button {
+    padding: 0 9px;
+  }
+}
+
+@media print {
+  .ink-canvas,
+  .ink-toolbar {
+    display: none !important;
+  }
+}
